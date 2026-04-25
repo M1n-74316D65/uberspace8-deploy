@@ -37,13 +37,15 @@ When you ask Claude to install or configure something on Uberspace 8, this skill
 
 ## Install
 
-### Option 1: Clone into your skills directory
+### Claude Code
+
+#### Option 1: Clone into your skills directory
 
 ```bash
 git clone https://github.com/M1n-74316D65/uberspace8-deploy.git ~/.claude/skills/uberspace8-deploy
 ```
 
-### Option 2: Manual copy
+#### Option 2: Manual copy
 
 Copy the contents of this repo into `~/.claude/skills/uberspace8-deploy/`:
 
@@ -67,7 +69,7 @@ Copy the contents of this repo into `~/.claude/skills/uberspace8-deploy/`:
     └── vaultwarden.md
 ```
 
-### Verify
+#### Verify
 
 Restart Claude Code, then check the skill appears in your available skills:
 
@@ -76,6 +78,37 @@ Restart Claude Code, then check the skill appears in your available skills:
 ```
 
 You should see `uberspace8-deploy` listed.
+
+### OpenCode
+
+OpenCode natively reads `~/.claude/skills/` — if you already installed for Claude Code, you're done. No extra steps needed.
+
+If you prefer OpenCode's own directory structure, clone there instead:
+
+```bash
+# Global (available in all projects)
+git clone https://github.com/M1n-74316D65/uberspace8-deploy.git ~/.config/opencode/skills/uberspace8-deploy
+
+# Or project-local (available in one repo only)
+git clone https://github.com/M1n-74316D65/uberspace8-deploy.git .opencode/skills/uberspace8-deploy
+```
+
+OpenCode also supports `.agents/skills/` — same pattern:
+
+```bash
+git clone https://github.com/M1n-74316D65/uberspace8-deploy.git ~/.agents/skills/uberspace8-deploy
+```
+
+All locations OpenCode searches (in order):
+
+| Location | Scope |
+|----------|-------|
+| `.opencode/skills/<name>/SKILL.md` | Project |
+| `~/.config/opencode/skills/<name>/SKILL.md` | Global |
+| `.claude/skills/<name>/SKILL.md` | Project (Claude compat) |
+| `~/.claude/skills/<name>/SKILL.md` | Global (Claude compat) |
+| `.agents/skills/<name>/SKILL.md` | Project (Agent compat) |
+| `~/.agents/skills/<name>/SKILL.md` | Global (Agent compat) |
 
 ## Usage
 
@@ -87,11 +120,11 @@ Just mention Uberspace in your prompt. Examples:
 - "How do I add a web backend on uberspace?"
 - "Configure mail for my domain on U8"
 
-Claude will automatically load the skill and follow the deployment workflow.
+The agent will automatically load the skill and follow the deployment workflow.
 
 ## Requirements
 
-- [Claude Code](https://claude.ai/code) CLI or desktop app
+- [Claude Code](https://claude.ai/code) or [OpenCode](https://opencode.ai) CLI
 - An Uberspace 8 account ([sign up](https://uberspace.de))
 
 ## Contributing
